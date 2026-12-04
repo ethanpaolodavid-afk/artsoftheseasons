@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEASONS — An Art Gallery</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+:root{--ink:#252821;--muted:#77796f;--paper:#f5f3ed;--line:#dfded6;--accent:#a6a88b;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+header{height:78px;padding:0 7.2%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(245,243,237,.95);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.logo{font-family:var(--serif);font-size:25px;letter-spacing:5px;font-weight:600}.logo span{font-family:var(--sans);font-size:9px;letter-spacing:2px;display:block;margin-top:-2px;color:var(--muted);text-align:center}
+nav{display:flex;gap:32px}nav a,.header-link{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;color:var(--ink);font-weight:600}nav a:hover,.header-link:hover{color:#898d6d}
+.menu{display:none;background:none;border:0;font-size:22px}
+.hero{padding:78px 7.2% 72px;display:grid;grid-template-columns:1.02fr .98fr;gap:6%;align-items:center;min-height:570px}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#8b8d78;font-weight:700}
+h1{font:500 clamp(54px,6.3vw,88px)/1.04 var(--serif);letter-spacing:-2px;margin:20px 0 24px;max-width:600px}
+.hero p{max-width:430px;color:var(--muted);font-size:14px;line-height:1.9}
+.cta{display:inline-flex;align-items:center;gap:22px;margin-top:25px;background:var(--ink);color:white;padding:16px 22px;text-decoration:none;font-size:10px;letter-spacing:1.8px;text-transform:uppercase;transition:.25s}
+.cta:hover{background:#73785d;transform:translateY(-2px)}
+.hero-art{height:420px;position:relative;overflow:hidden;background:#d6d8ce}
+.hero-art img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82)}
+.art-note{position:absolute;right:0;bottom:0;background:var(--paper);padding:15px 20px;font:italic 13px var(--serif)}
+.intro-strip{background:#e9e8df;padding:24px 7.2%;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.intro-strip p{font:italic 20px var(--serif);margin:0}.intro-strip span{font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.section{padding:88px 7.2%}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px}
+h2{font:500 43px/1.1 var(--serif);margin:12px 0 0;letter-spacing:-.8px}.section-head p{font-size:12px;color:var(--muted);max-width:280px;line-height:1.7;margin:0}
+.season-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 30px}
+.tab{border:1px solid #c9c9bd;background:transparent;padding:11px 17px;font:600 10px var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:#66695e;cursor:pointer;transition:.2s}
+.tab.active,.tab:hover{background:var(--ink);border-color:var(--ink);color:white}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.art-card{min-width:0;cursor:pointer}.art-image{height:330px;background:#e5e3da;overflow:hidden;position:relative}
+.art-image img{width:100%;height:100%;object-fit:cover;transition:transform .6s;display:block}
+.art-card:hover .art-image img{transform:scale(1.045)}
+.art-card:nth-child(2) .art-image{height:390px;margin-top:38px}.art-card:nth-child(3) .art-image{height:300px;margin-top:0}
+.art-meta{padding:17px 2px 0;display:flex;justify-content:space-between;gap:12px;align-items:start}
+.art-meta h3{font:500 20px var(--serif);margin:0 0 6px}.artist{font-size:11px;color:var(--muted)}.season-tag{font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:#858873;border:1px solid #d1d1c5;padding:7px 9px;white-space:nowrap}
+.art-card[hidden]{display:none}
+.season-feature{background:#e8e7dd;display:grid;grid-template-columns:1fr 1fr;min-height:450px}
+.season-feature img{width:100%;height:100%;object-fit:cover;max-height:500px}
+.feature-copy{padding:65px 12%;display:flex;flex-direction:column;justify-content:center}
+.feature-copy h2{font-size:46px}.feature-copy p{font-size:13px;color:#707267;line-height:1.9;max-width:390px}
+.feature-copy a{color:var(--ink);font-size:10px;letter-spacing:1.8px;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #9a9b8a;padding-bottom:8px;width:max-content;margin-top:15px}
+.about{padding:95px 7.2%;text-align:center;max-width:900px;margin:auto}.about h2{font-size:48px}.about p{font:16px/1.9 var(--serif);color:#74766d;max-width:650px;margin:22px auto}
+footer{background:#252821;color:#f5f3ed;padding:42px 7.2%;display:flex;justify-content:space-between;align-items:center;gap:20px}
+footer .logo{font-size:21px}footer p{font-size:10px;color:#b5b6a9;letter-spacing:1px}footer a{color:#f5f3ed;text-decoration:none;font-size:10px;letter-spacing:1.5px}
+.modal{position:fixed;inset:0;background:rgba(22,24,20,.78);z-index:20;display:none;align-items:center;justify-content:center;padding:24px}.modal.open{display:flex}.modal-box{background:var(--paper);max-width:760px;width:100%;display:grid;grid-template-columns:1fr 1fr;position:relative}.modal-box img{width:100%;height:100%;min-height:350px;object-fit:cover}.modal-copy{padding:50px 35px;display:flex;flex-direction:column;justify-content:center}.modal-copy h2{font-size:34px}.modal-copy p{color:var(--muted);font-size:12px;line-height:1.8}.close{position:absolute;right:14px;top:10px;border:0;background:transparent;font-size:25px;cursor:pointer}
+@media(max-width:760px){header{padding:0 5%;height:70px}nav{display:none;position:absolute;top:69px;left:0;right:0;background:var(--paper);padding:22px 6%;flex-direction:column;gap:20px;border-bottom:1px solid var(--line)}nav.show{display:flex}.menu{display:block}.header-link{display:none}.hero{padding:55px 6%;grid-template-columns:1fr;gap:35px}.hero-art{height:330px}.intro-strip{padding:22px 6%;align-items:start;flex-direction:column}.section{padding:65px 6%}.section-head{display:block}.section-head p{margin-top:15px}.gallery-grid{grid-template-columns:1fr 1fr;gap:18px}.art-image,.art-card:nth-child(2) .art-image,.art-card:nth-child(3) .art-image{height:250px;margin:0}.art-meta{display:block}.season-tag{display:inline-block;margin-top:10px}.season-feature{grid-template-columns:1fr}.season-feature img{height:300px}.feature-copy{padding:45px 8%}.about{padding:65px 7%}.about h2{font-size:38px}footer{padding:35px 6%;flex-wrap:wrap}.modal-box{grid-template-columns:1fr;max-height:90vh;overflow:auto}.modal-box img{height:260px;min-height:0}.modal-copy{padding:25px}}
+@media(max-width:430px){.gallery-grid{grid-template-columns:1fr}.art-image,.art-card:nth-child(2) .art-image,.art-card:nth-child(3) .art-image{height:330px}.hero h1{font-size:57px}}
+</style>
+</head>
+<body>
+<header>
+  <a href="#home" style="text-decoration:none;color:inherit"><div class="logo">SEASONS<span>THE ART OF CHANGE</span></div></a>
+  <nav id="nav"><a href="#gallery">The collection</a><a href="#seasons">Seasons</a><a href="#about">About</a></nav>
+  <a class="header-link" href="#gallery">Explore the gallery ↗</a>
+  <button class="menu" id="menu" aria-label="Open navigation">☰</button>
+</header>
+<main id="home">
+<section class="hero">
+ <div>
+  <div class="eyebrow">A digital art exhibition · 2026</div>
+  <h1>Every season<br>has a story.</h1>
+  <p>Step into a gallery shaped by the changing year. Discover how artists capture the quiet stillness of winter, the renewal of spring, the warmth of summer, and the colors of autumn.</p>
+  <a class="cta" href="#gallery">Explore the collection <span>↗</span></a>
+ </div>
+ <div class="hero-art">
+  <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Claude_Monet%2C_The_Japanese_Footbridge%2C_1899%2C_NGA_74796.jpg/960px-Claude_Monet%2C_The_Japanese_Footbridge%2C_1899%2C_NGA_74796.jpg" alt="Claude Monet's colorful garden painting">
+  <div class="art-note">A world in four seasons</div>
+ </div>
+</section>
+<div class="intro-strip"><p>“Art is nature seen through a different season.”</p><span>Curated for the curious · Est. 2026</span></div>
+<section class="section" id="gallery">
+ <div class="section-head"><div><div class="eyebrow">The collection</div><h2>Art through the year</h2></div><p>Explore a selection of celebrated works and the artists who found beauty in every season.</p></div>
+ <div class="season-tabs" role="group" aria-label="Filter artwork by season">
+  <button class="tab active" data-filter="all">All works</button><button class="tab" data-filter="spring">Spring</button><button class="tab" data-filter="summer">Summer</button><button class="tab" data-filter="autumn">Autumn</button><button class="tab" data-filter="winter">Winter</button>
+ </div>
+ <div class="gallery-grid" id="artGrid">
+  <article class="art-card" data-season="spring" data-title="Almond Blossom" data-artist="Vincent van Gogh" data-year="1890" data-desc="Painted to celebrate new life and the arrival of spring, this flowering branch is one of Van Gogh's most recognizable works.">
+   <div class="art-image"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/9/90/Van_Gogh_Almond_blossom.jpg" alt="Almond Blossom by Vincent van Gogh"></div><div class="art-meta"><div><h3>Almond Blossom</h3><div class="artist">Vincent van Gogh · 1890</div></div><span class="season-tag">Spring</span></div>
+  </article>
+  <article class="art-card" data-season="summer" data-title="The Japanese Footbridge" data-artist="Claude Monet" data-year="1899" data-desc="Monet's garden at Giverny became a lifelong source of inspiration. This painting captures the lush colors and light of summer.">
+   <div class="art-image"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Claude_Monet%2C_The_Japanese_Footbridge%2C_1899%2C_NGA_74796.jpg/960px-Claude_Monet%2C_The_Japanese_Footbridge%2C_1899%2C_NGA_74796.jpg" alt="The Japanese Footbridge by Claude Monet"></div><div class="art-meta"><div><h3>The Japanese Footbridge</h3><div class="artist">Claude Monet · 1899</div></div><span class="season-tag">Summer</span></div>
+  </article>
+  <article class="art-card" data-season="autumn" data-title="Autumn on the Seine" data-artist="Alfred Sisley" data-year="1879" data-desc="Sisley was drawn to the changing atmosphere of the landscape. This work reflects the soft light and earthy palette of autumn.">
+   <div class="art-image"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Claude_Monet_-_Automne_sur_la_Seine_Argenteuil_%281873%29.jpg/960px-Claude_Monet_-_Automne_sur_la_Seine_Argenteuil_%281873%29.jpg" alt="Autumn landscape by Alfred Sisley"></div><div class="art-meta"><div><h3>Autumn on the Seine</h3><div class="artist">Alfred Sisley · 1879</div></div><span class="season-tag">Autumn</span></div>
+  </article>
+  <article class="art-card" data-season="winter" data-title="Hunters in the Snow" data-artist="Pieter Bruegel the Elder" data-year="1565" data-desc="A celebrated winter landscape that portrays everyday life in a snow-covered village, full of movement and small details.">
+   <div class="art-image"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Pieter_Brueghel_the_Elder%2C_Hunters_in_the_Snow.jpg/960px-Pieter_Brueghel_the_Elder%2C_Hunters_in_the_Snow.jpg" alt="Hunters in the Snow by Pieter Bruegel the Elder"></div><div class="art-meta"><div><h3>Hunters in the Snow</h3><div class="artist">Pieter Bruegel the Elder · 1565</div></div><span class="season-tag">Winter</span></div>
+  </article>
+  <article class="art-card" data-season="summer" data-title="The Great Wave off Kanagawa" data-artist="Katsushika Hokusai" data-year="c. 1831" data-desc="Hokusai's iconic woodblock print captures the power of the sea and the dramatic energy of nature.">
+   <div class="art-image"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Great_Wave_off_Kanagawa.jpg/960px-Great_Wave_off_Kanagawa.jpg" alt="The Great Wave off Kanagawa by Katsushika Hokusai"></div><div class="art-meta"><div><h3>The Great Wave off Kanagawa</h3><div class="artist">Katsushika Hokusai · c. 1831</div></div><span class="season-tag">Summer</span></div>
+  </article>
+  <article class="art-card" data-season="autumn" data-title="Autumn Effect at Argenteuil" data-artist="Claude Monet" data-year="1873" data-desc="Monet uses shifting color and reflections to suggest the atmosphere of a landscape in autumn.">
+   <div class="art-image"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Claude_monet%2C_effetto_autunno_ad_argentauil%2C_1873.JPG/960px-Claude_monet%2C_effetto_autunno_ad_argentauil%2C_1873.JPG" alt="Autumn Effect at Argenteuil by Claude Monet"></div><div class="art-meta"><div><h3>Autumn Effect at Argenteuil</h3><div class="artist">Claude Monet · 1873</div></div><span class="season-tag">Autumn</span></div>
+  </article>
+ </div>
+</section>
+<section class="season-feature" id="seasons">
+ <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Pieter_Brueghel_the_Elder%2C_Hunters_in_the_Snow.jpg/960px-Pieter_Brueghel_the_Elder%2C_Hunters_in_the_Snow.jpg" alt="A quiet winter landscape painting">
+ <div class="feature-copy"><div class="eyebrow">Seasonal focus · Winter</div><h2>The beauty<br>of stillness.</h2><p>Winter invites us to slow down. Through muted colors, open landscapes, and delicate light, artists turn the coldest months into moments of reflection and wonder.</p><a href="#gallery" onclick="document.querySelector('[data-filter=winter]').click()">Discover winter works&nbsp; ↗</a></div>
+</section>
+<section class="about" id="about"><div class="eyebrow">About the exhibition</div><h2>Four seasons.<br>Endless perspectives.</h2><p>SEASONS is a digital art gallery celebrating the relationship between art and nature. It brings together works by artists from different periods and styles, inviting visitors to explore how the changing environment can shape color, mood, and imagination.</p></section>
+</main>
+<footer><div class="logo">SEASONS<span>THE ART OF CHANGE</span></div><p>A student concept project · Artworks credited to their artists</p><a href="#home">BACK TO TOP ↑</a></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Artwork details"><div class="modal-box"><button class="close" id="close" aria-label="Close">×</button><img id="modalImg" alt=""><div class="modal-copy"><div class="eyebrow">Artwork details</div><h2 id="modalTitle"></h2><p id="modalArtist"></p><p id="modalDesc"></p></div></div></div>
+<script>
+const tabs=document.querySelectorAll('.tab'),cards=document.querySelectorAll('.art-card');
+tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(t=>t.classList.remove('active'));tab.classList.add('active');const f=tab.dataset.filter;cards.forEach(c=>c.hidden=f!=='all'&&c.dataset.season!==f)}));
+const modal=document.getElementById('modal');
+cards.forEach(card=>card.addEventListener('click',()=>{const img=card.querySelector('img');document.getElementById('modalImg').src=img.src;document.getElementById('modalImg').alt=img.alt;document.getElementById('modalTitle').textContent=card.dataset.title;document.getElementById('modalArtist').textContent=card.dataset.artist+' · '+card.dataset.year;document.getElementById('modalDesc').textContent=card.dataset.desc;modal.classList.add('open')}));
+document.getElementById('close').onclick=()=>modal.classList.remove('open');modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('show');
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('show')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+document.querySelectorAll('img').forEach(img=>{img.addEventListener('error',()=>{img.style.display='none';const holder=img.parentElement;if(holder){holder.style.background='#e6e4da';holder.style.display='grid';holder.style.placeItems='center';if(!holder.querySelector('.image-fallback')){const note=document.createElement('span');note.className='image-fallback';note.textContent='Artwork image temporarily unavailable';note.style.cssText='font:italic 14px Georgia;color:#77796f;padding:20px;text-align:center';holder.appendChild(note)}}},{once:true})});
+</script>
+</body></html>
